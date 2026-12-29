@@ -6,9 +6,9 @@ A small menu bar monitor for macOS, drawn on Liquid Glass. It shows how your Mac
 
 ## Demo
 
-[![Pepe relaxes at 8% CPU, sweats at 74% and cries at 100%, then the app's panel opens](docs/demo.gif)](docs/demo.mp4)
+![Pepe relaxes at 8% CPU, sweats at 74% and cries at 100%, then the app's panel opens](docs/demo.gif)
 
-[Watch the video](docs/demo.mp4) (17 seconds, no sound). It's a staged demo with sample data.
+This is a staged demo with sample data. [Download the video](docs/demo.mp4?raw=true) for a sharper copy (17 seconds, 2 MB, no sound).
 
 It shows my personal version, where Pepe reacts to the CPU load. The download and the code here have the live bars and the graph instead, without Pepe.
 
