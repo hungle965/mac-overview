@@ -10,11 +10,11 @@ A small menu bar monitor for macOS, drawn on Liquid Glass. It shows how your Mac
 
 This is a staged demo with sample data. [Download the video](docs/demo.mp4?raw=true) for a sharper copy (17 seconds, 2 MB, no sound).
 
-It shows my personal version, where Pepe reacts to the CPU load. The download and the code here have the live bars and the graph instead, without Pepe.
+Pepe isn't included. The app shows live bars and a graph unless you [give it a face](#give-it-a-face).
 
 ## What it shows
 
-- **Live menu bar icon:** the last ten seconds of CPU load. Bar height is load, colour is temperature.
+- **Live menu bar icon:** the last ten seconds of CPU load. Bar height is load, colour is temperature. The current load is next to it.
 - **CPU:** load and temperature over the last two minutes. Teal is below 75°C, amber from 75°C, red from 90°C.
 - **Memory, disk and battery:** how much is left.
 - **Network:** live download and upload, plus a speed test that runs Apple's `networkQuality`.
@@ -31,6 +31,8 @@ You need an Apple silicon Mac with macOS 26 or later.
 
 macOS blocks it because the app isn't signed with a paid Apple Developer certificate, so Apple hasn't checked it. If you'd rather not approve it, build it yourself instead.
 
+The download is version 1.0.0. It doesn't have the percentage in the menu bar or support for faces yet, so build the app yourself if you want those.
+
 ### Build it yourself
 
 You need the macOS 26 SDK or later, from Xcode or the Command Line Tools (`xcode-select --install`).
@@ -42,6 +44,25 @@ cd mac-overview
 mv "Mac Overview.app" /Applications/
 open "/Applications/Mac Overview.app"
 ```
+
+### Give it a face
+
+The app can show your own pictures in the menu bar and the panel, changing with the CPU load. In the panel they replace the graph.
+
+Put five pictures in a folder called `Faces`, next to `build.sh`, and build the app:
+
+| Name | CPU load over the last few seconds |
+|---|---|
+| `1-chill` | Under 15% |
+| `2-light` | 15% to 40% |
+| `3-busy` | 40% to 65% |
+| `4-hard` | 65% to 85% |
+| `5-overloaded` | Over 85%, or 90°C and hotter |
+
+- Use PNG, GIF or WebP files, such as `1-chill.png`. A transparent background looks best, and about 200 pixels is enough to look sharp.
+- Animated pictures play as they are. Still ones get a small movement of their own, and the last two also get sweat and tears.
+- You need all five, or the app keeps its bars and graph.
+- Git ignores the folder, so your pictures stay on your Mac.
 
 ### Open at login
 
@@ -65,6 +86,7 @@ Plain Swift with no dependencies and no Xcode project.
 | `Sources/Monitor.swift` | Schedules the readings and keeps the history |
 | `Sources/Panel.swift` | The panel's design and colours |
 | `Sources/App.swift` | Menu bar item and the glass window |
+| `Sources/Mood.swift`, `Sources/FaceView.swift` | The optional faces: which one to show, and how it moves |
 | `Sources/Mark.swift`, `Sources/MenuBarIcon.swift` | The logo and its live version |
 | `Icon/` | Redraws the app icon with `Icon/make.sh` |
 

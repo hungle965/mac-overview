@@ -40,11 +40,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let shadowRoom: CGFloat = 30  // transparent border, so the window does not clip the glass's shadow
     private var statusItem: NSStatusItem!
     private var iconState: IconState?
+    private let faceView = FaceView()
+    private let faceSize = CGSize(width: 26, height: 22)
     private var outsideClicks: Any?
     private var closedAt = ContinuousClock.now - .seconds(1)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .medium)
         updateIcon()
         monitor.onSample = { [weak self] in self?.updateIcon() }
         statusItem.button?.target = self
@@ -78,17 +82,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private struct IconState: Equatable { var heights: [CGFloat]; var colors: [Color]; var isDark: Bool }
 
-    /// Shows the last five CPU samples (ten seconds), newest on the right.
+    /// The CPU's mood as a moving face if there are faces, its last five samples (ten seconds) as bars, and its load.
     private func updateIcon() {
         guard let button = statusItem.button else { return }
+        if let load = monitor.history.last?.load {
+            // A figure space keeps the width steady between one and two digits.
+            let percent = Int((load * 100).rounded())
+            let title = (percent < 10 ? "\u{2007}" : "") + "\(percent)%"
+            if button.title != title { button.title = title }
+        }
         let recent = monitor.history.suffix(Mark.barCount)
         let missing = [Color](repeating: Palette.heat(recent.first?.temperature), count: Mark.barCount - recent.count)
         let state = IconState(heights: Mark.heights(for: recent.map(\.load)),
                               colors: missing + recent.map { Palette.heat($0.temperature) },
                               isDark: button.effectiveAppearance.isDark)
-        guard state != iconState else { return }
-        iconState = state
-        button.image = Mark.menuBarImage(heights: state.heights, colors: state.colors)
+        let hasFace = monitor.mood.picture != nil
+        if state != iconState {
+            iconState = state
+            button.image = Mark.menuBarImage(heights: state.heights, colors: state.colors, leading: hasFace ? faceSize.width + 5 : 0)
+        }
+        guard hasFace else { return }
+        // The face sits in the blank space at the front of the image.
+        if faceView.superview == nil { button.addSubview(faceView) }
+        let image = button.cell?.imageRect(forBounds: button.bounds) ?? .zero
+        let spot = CGRect(x: image.minX, y: button.bounds.midY - faceSize.height / 2, width: faceSize.width, height: faceSize.height)
+        if faceView.frame != spot { faceView.frame = spot }
+        faceView.mood = monitor.mood
     }
 
     @objc private func toggle() {

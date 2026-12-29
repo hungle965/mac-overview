@@ -15,6 +15,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp Info.plist "$app/Contents/"
 cp Icon/AppIcon.icns "$app/Contents/Resources/"
+if [ -d Faces ]; then cp -R Faces "$app/Contents/Resources/"; fi  # optional pictures, see Sources/Mood.swift
 mv "$staging/MacOverview" "$app/Contents/MacOS/"
 codesign --force --sign - "$app"
 echo "Built $PWD/$app"

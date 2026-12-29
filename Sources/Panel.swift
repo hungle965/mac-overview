@@ -6,7 +6,11 @@ struct PanelView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             header
-            CPUSection(history: monitor.history)
+            if monitor.mood.picture != nil {
+                FaceSection(mood: monitor.mood, sample: monitor.history.last)
+            } else {
+                CPUSection(history: monitor.history)
+            }
             VStack(spacing: 11) {
                 Meter(name: "Memory", value: free(monitor.memory, of: monitor.memoryTotal, .memory),
                       fill: used(monitor.memory, of: monitor.memoryTotal), warns: monitor.memoryIsLow)
@@ -122,6 +126,35 @@ struct CPUSection: View {
             .frame(height: 46)
             .accessibilityLabel("CPU load over the last two minutes")
             .help("Last 2 minutes. Height is load. Colour is temperature: teal below 75°C, amber from 75°C, red from 90°C.")
+        }
+    }
+}
+
+/// Stands in for the CPU graph when the app has faces.
+struct FaceSection: View {
+    let mood: Mood
+    let sample: Sample?
+
+    var body: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(sample.map { "\(Int(($0.load * 100).rounded()))%" } ?? "–")
+                        .font(.system(size: 40, weight: .medium))
+                        .contentTransition(.numericText())
+                    Text("CPU").foregroundStyle(Palette.quiet)
+                }
+                if let t = sample?.temperature {
+                    HStack(spacing: 6) {
+                        Circle().fill(Palette.heat(t)).frame(width: 8, height: 8)
+                        Text("\(Int(t.rounded()))°C").font(.system(size: 15, weight: .medium))
+                    }
+                }
+            }
+            Spacer()
+            Face(mood: mood)
+                .frame(width: 92, height: 92)
+                .accessibilityHidden(true)
         }
     }
 }

@@ -13,6 +13,7 @@ final class Monitor {
     static let historyLength = 60
 
     var history: [Sample] = []
+    var mood = Mood.chill
     var disk: Int64?
     var memory: Int64?
     var battery: Battery?
@@ -65,6 +66,8 @@ final class Monitor {
         guard let load, let rate else { return }
         history.append(Sample(load: load, temperature: temperature.read(), down: rate.down, up: rate.up))
         if history.count > Self.historyLength { history.removeFirst() }
+        let newMood = Mood.next(after: mood, history: history)
+        if newMood != mood { mood = newMood }
         onSample()
     }
 
@@ -118,14 +121,15 @@ final class Monitor {
 
     /// The most important thing to know right now, in a few words.
     var verdict: (text: String, isProblem: Bool) {
-        let recent = history.suffix(5)
-        let load = recent.isEmpty ? 0 : recent.map(\.load).reduce(0, +) / Double(recent.count)
         if batteryIsLow { return ("Battery is low", true) }
         if let t = history.last?.temperature, t >= 95 { return ("Running very hot", true) }
         if diskIsLow { return ("Disk is almost full", true) }
         if memoryIsLow { return ("Memory is almost full", true) }
         if let off = security?.checks.first(where: { !$0.on }) { return ("\(off.name) is off", true) }
-        if load >= 0.85 { return ("Working hard", false) }
-        return ("Running smoothly", false)
+        switch mood {
+        case .overloaded: return ("Working flat out", false)
+        case .hard: return ("Working hard", false)
+        default: return ("Running smoothly", false)
+        }
     }
 }
