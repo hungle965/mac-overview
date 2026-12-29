@@ -31,7 +31,7 @@ You need an Apple silicon Mac with macOS 26 or later.
 
 macOS blocks it because the app isn't signed with a paid Apple Developer certificate, so Apple hasn't checked it. If you'd rather not approve it, build it yourself instead.
 
-The download is version 1.0.0. It doesn't have the percentage in the menu bar or support for faces yet, so build the app yourself if you want those.
+The download shows the bars and the graph. To [give it a face](#give-it-a-face), build it yourself, because the pictures are added during the build.
 
 ### Build it yourself
 
