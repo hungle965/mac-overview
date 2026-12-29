@@ -15,7 +15,17 @@ A small menu bar monitor for macOS, drawn on Liquid Glass. It shows how your Mac
 
 ## Install
 
-You need macOS 26 or later and the macOS 26 SDK or later, from Xcode or the Command Line Tools (`xcode-select --install`). There is no prebuilt download.
+You need an Apple silicon Mac with macOS 26 or later.
+
+1. Download [Mac-Overview.zip](https://github.com/hungle965/mac-overview/releases/latest/download/Mac-Overview.zip) and unzip it.
+2. Move **Mac Overview** to your Applications folder and open it. macOS will block it the first time.
+3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+macOS blocks it because the app isn't signed with a paid Apple Developer certificate, so Apple hasn't checked it. If you'd rather not approve it, build it yourself instead.
+
+### Build it yourself
+
+You need the macOS 26 SDK or later, from Xcode or the Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/hungle965/mac-overview.git
@@ -25,11 +35,13 @@ mv "Mac Overview.app" /Applications/
 open "/Applications/Mac Overview.app"
 ```
 
-To start it when you log in, click the icon and choose **⋯ → Open at Login**.
+### Open at login
+
+Click the icon and choose **⋯ → Open at Login**.
 
 ## Good to know
 
-- Developed and tested on one machine, an Apple M4 Pro running macOS 27.2. Other Apple silicon Macs should work. On Intel Macs the temperature will probably be missing.
+- Developed and tested on one machine, an Apple M4 Pro running macOS 27.2. Other Apple silicon Macs should work. The download doesn't run on Intel Macs, and a build made on one would probably lack the temperature.
 - Temperature and some accessory batteries come from undocumented IOKit calls, so a macOS update could break them.
 - macOS only tells an app the Wi-Fi name if it has Location permission. The app asks only if you click **Show name**.
 - Nothing is collected or sent. The only network traffic is the speed test, when you start it.
