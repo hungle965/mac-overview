@@ -4,6 +4,14 @@ A small menu bar monitor for macOS, drawn on Liquid Glass. It shows how your Mac
 
 ![The panel in light and dark mode, shown with sample data](docs/panel.png)
 
+## Demo
+
+[![Pepe relaxes at 8% CPU, sweats at 74% and cries at 100%, then the app's panel opens](docs/demo.gif)](docs/demo.mp4)
+
+[Watch the video](docs/demo.mp4) (17 seconds, no sound). It's a staged demo with sample data.
+
+It shows my personal version, where Pepe reacts to the CPU load. The download and the code here have the live bars and the graph instead, without Pepe.
+
 ## What it shows
 
 - **Live menu bar icon:** the last ten seconds of CPU load. Bar height is load, colour is temperature.
@@ -64,4 +72,4 @@ Plain Swift with no dependencies and no Xcode project.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the demo video and its preview: Pepe the Frog belongs to Matt Furie.
