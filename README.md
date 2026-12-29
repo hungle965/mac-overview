@@ -10,7 +10,7 @@ Left: the app as you download it. Right: built [with a face](#give-it-a-face). B
 
 ![Pepe relaxes at 8% CPU, sweats at 74% and cries at 100%, then the app's panel opens](docs/demo.gif)
 
-This is a staged demo with sample data. [Download the video](docs/demo.mp4?raw=true) for a sharper copy (17 seconds, 2 MB, no sound).
+This is a staged demo with sample data. [Download the video](docs/demo.mp4?raw=true) for a sharper copy with sound (17 seconds, 2.5 MB).
 
 Pepe isn't included. The app shows live bars and a graph unless you [give it a face](#give-it-a-face).
 
