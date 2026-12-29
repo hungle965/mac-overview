@@ -2,7 +2,9 @@
 
 A small menu bar monitor for macOS, drawn on Liquid Glass. It shows how your Mac is doing and does nothing else: no cleaning, no upsells, no accounts.
 
-![The panel in light and dark mode, shown with sample data](docs/panel.png)
+![Two views of the menu bar icon and the open panel. Left, in light mode: bars, 23% and a CPU graph. Right, in dark mode: Pepe wiping his forehead at 72%](docs/overview.png)
+
+Left: the app as you download it. Right: built [with a face](#give-it-a-face). Both show sample data and follow your Mac's light or dark mode.
 
 ## Demo
 
@@ -94,4 +96,4 @@ Plain Swift with no dependencies and no Xcode project.
 
 ## License
 
-[MIT](LICENSE), except the demo video and its preview: Pepe the Frog belongs to Matt Furie.
+[MIT](LICENSE), except the pictures and video of Pepe the Frog in `docs/`: he belongs to Matt Furie.
